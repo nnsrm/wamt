@@ -1,0 +1,22 @@
+[package]
+name = "wamt-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Graphical time tracker for wamt."
+
+[[bin]]
+name = "wamt-gui"
+path = "src/main.rs"
+
+[dependencies]
+# The clicked day card: `Message::SelectDay` carries a `NaiveDate`, the key the
+# summary panel answers for.
+chrono = { workspace = true }
+clap = { workspace = true }
+# "tokio" is only here so that iced::time::every exists: it is what makes the
+# elapsed counter tick once a second without pressing anything.
+# "advanced" gives us iced::advanced::widget::operate, which is how we move the
+# keyboard focus when you press Tab or Enter.
+iced = { workspace = true, features = ["tokio", "advanced"] }
+wamt-core = { workspace = true }

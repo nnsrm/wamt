@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+# debhelper rules for wamt.
+#
+# Why not dh-cargo? The dh-sequence-cargo addon is Debian specific and expects
+# the crate dependencies to be declared in debian/control as dep16
+# "X-Cargo-Built-Depends" metadata, which this workspace does not have. So the
+# build system is declared "none" and cargo is driven by hand below.
+#
+# Recipe lines in this file MUST start with a real tab, not spaces.
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# The "cc" crate (used to compile the bundled SQLite) reads CC and CFLAGS from
+# the environment, so dpkg's hardening flags do reach the C code.
+export CC := gcc
+export CFLAGS := $(shell dpkg-buildflags --get CFLAGS)
+
+%:
+	dh $@ --buildsystem=none
+
+override_dh_auto_build:
+	cargo build --release --locked -p wamt-cli -p wamt-gui
+
+# cargo has no "make clean"; the whole target directory is the build output.
+override_dh_auto_clean:
+	rm -rf target

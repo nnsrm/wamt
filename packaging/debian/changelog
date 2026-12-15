@@ -1,0 +1,19 @@
+wamt (0.1.0-3) unstable; urgency=medium
+
+  * Squircle icon: the sized pngs for every hicolor size, installed under the
+    wamt name and the wamt-gui name the window's app id looks up.
+
+ -- wamt maintainers <maintainer@example.invalid>  Sat, 28 Nov 2026 14:20:00 +0100
+
+wamt (0.1.0-2) unstable; urgency=medium
+
+  * The window can edit a row of today's table, not only delete it.
+
+ -- wamt maintainers <maintainer@example.invalid>  Wed, 25 Nov 2026 23:50:00 +0100
+
+wamt (0.1.0-1) unstable; urgency=medium
+
+  * Initial Debian packaging: the wamt command line tool, the wamt-gui
+    window, two menu entries and the hicolor icon.
+
+ -- wamt maintainers <maintainer@example.invalid>  Wed, 25 Nov 2026 14:18:17 +0100

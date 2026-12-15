@@ -1,0 +1,4 @@
+# dpkg-source would otherwise put the whole cargo build directory into the
+# native source tarball.
+tar-ignore = "target"
+tar-ignore = "archive"

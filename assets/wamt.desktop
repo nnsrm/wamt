@@ -1,0 +1,16 @@
+# The command line entry. Terminal=true is what makes the desktop environment
+# run it in a terminal window.
+# "Monitoring" is not in the freedesktop category registry, so it is spelled
+# X-Monitoring; the plain spelling makes desktop-file-validate fail.
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=wamt
+GenericName=Work log
+Comment=Track time spent on projects from the terminal
+Exec=wamt
+TryExec=wamt
+Icon=wamt
+Terminal=true
+Categories=Utility;Development;X-Monitoring;
+Keywords=time;tracker;timesheet;log;productivity;cli;

@@ -1,0 +1,38 @@
+# This file is no longer a *package*. It is a *workspace*: a container that
+# holds several packages ("members") that share one Cargo.lock, one target/
+# directory, and one set of dependency versions ([workspace.dependencies]).
+#
+# Rule of the house:
+#   wamt-core  -> knows nothing about iced or clap. It is the library.
+#   wamt-cli   -> depends on wamt-core + clap only.
+#   wamt-gui   -> depends on wamt-core + iced + clap (clap only for --db).
+#   cli and gui must never depend on each other.
+[workspace]
+resolver = "3"
+members = [
+    "crates/wamt-core",
+    "crates/wamt-cli",
+    "crates/wamt-gui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+# Versions are declared ONCE here. Member crates then write
+# `chrono = { workspace = true }` and inherit them. This is how we avoid the
+# classic problem of two crates in the same workspace using different versions
+# of the same library (which makes types incompatible across the boundary).
+[workspace.dependencies]
+wamt-core = { path = "crates/wamt-core" }
+
+chrono = { version = "0.4", features = ["clock"] }
+clap = { version = "4.6.2", features = ["derive"] }
+directories-next = "2.0.0"
+iced = "0.14.0"
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+thiserror = "2"
+toml = "1.2"

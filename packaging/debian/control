@@ -1,0 +1,33 @@
+Source: wamt
+Section: utils
+Priority: optional
+# Placeholder: change to the real name and address before uploading anywhere.
+Maintainer: wamt maintainers <maintainer@example.invalid>
+Homepage: https://example.invalid/wamt
+# edition 2024 needs Rust 1.85 or newer. rusqlite is built with the "bundled"
+# feature, so SQLite is compiled from C source: that is why build-essential is
+# here. pkg-config is insurance for the -sys crates in Cargo.lock.
+Build-Depends: debhelper-compat (= 13),
+               build-essential,
+               cargo,
+               rustc (>= 1.85),
+               pkg-config
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: wamt
+Architecture: any
+# ${shlibs:Depends} is filled in from the linked libraries (libc, libm, libgcc).
+# The GUI draws with wgpu, which dlopen()s libvulkan.so.1 at run time, so the
+# loader has to be an explicit dependency: the linker never saw it.
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         libvulkan1
+Recommends: mesa-vulkan-drivers
+Description: command line and graphical work log
+ Start a timer on a project and task, stop it, and every span is stored in
+ SQLite. wamt answers where the hours went with day, weekday, project, task
+ and habit reports.
+ .
+ This package holds both front ends: /usr/bin/wamt for the terminal and
+ /usr/bin/wamt-gui for the window, plus their menu entries and icon.

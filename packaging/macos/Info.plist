@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Info.plist for wamt-gui.app. packaging/macos/bundle.sh copies this into
+     wamt-gui.app/Contents/Info.plist. The bundle id is a placeholder: change it
+     to a domain you own before signing or notarizing. -->
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>
+  <string>wamt</string>
+  <key>CFBundleDisplayName</key>
+  <string>wamt</string>
+  <key>CFBundleExecutable</key>
+  <string>wamt-gui</string>
+  <key>CFBundleIdentifier</key>
+  <string>invalid.example.wamt-gui</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleVersion</key>
+  <string>0.1.0</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.1.0</string>
+  <!-- iced 0.14 renders through wgpu/Metal; 11.0 is the floor that combination
+       is tested against upstream. -->
+  <key>LSMinimumSystemVersion</key>
+  <string>11.0</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.productivity</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSHumanReadableCopyright</key>
+  <string>MIT licensed</string>
+  <!-- Only meaningful once assets/wamt.icns exists; bundle.sh copies it in when
+       it finds one. -->
+  <key>CFBundleIconFile</key>
+  <string>wamt.icns</string>
+</dict>
+</plist>

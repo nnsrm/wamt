@@ -1,0 +1,6 @@
+/target
+/.scratch/
+__pycache__/
+tasks.json
+tasks.json.tmp
+answers/

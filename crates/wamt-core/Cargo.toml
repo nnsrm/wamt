@@ -1,0 +1,15 @@
+[package]
+name = "wamt-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Domain model, storage, analysis and plugin protocol for wamt."
+
+[dependencies]
+chrono = { workspace = true }
+directories-next = { workspace = true }
+rusqlite = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+toml = { workspace = true }

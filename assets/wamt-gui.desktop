@@ -1,0 +1,20 @@
+# The GUI entry. "Icon=wamt" is a name, not a path: the icon theme looks it up
+# in /usr/share/icons/hicolor/, where packaging installs the squircle at every
+# size.
+# "Monitoring" is not in the freedesktop category registry, so it is spelled
+# X-Monitoring; the plain spelling makes desktop-file-validate fail.
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=wamt
+GenericName=Work log
+Comment=Track time spent on projects
+Exec=wamt-gui
+TryExec=wamt-gui
+Icon=wamt
+Terminal=false
+Categories=Utility;Development;X-Monitoring;
+Keywords=time;tracker;timesheet;log;productivity;
+# The window's Wayland app id and X11 class: a dock uses it to match the
+# running window to this entry, and so to its icon.
+StartupWMClass=wamt-gui

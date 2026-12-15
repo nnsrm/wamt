@@ -1,0 +1,18 @@
+target/release/wamt usr/bin/
+target/release/wamt-gui usr/bin/
+assets/wamt.desktop usr/share/applications/
+assets/wamt-gui.desktop usr/share/applications/
+# The sized pngs are what a title bar or an app menu uses; the svg only answers
+# a scalable lookup, which most shells never make. make-icon.py draws them.
+# Each one is also linked under the name wamt-gui (see wamt.links): Icon: here
+# says wamt, but a Wayland shell looks a window's icon up by its app id, and
+# this window's app id is wamt-gui.
+assets/wamt.svg usr/share/icons/hicolor/scalable/apps/
+assets/icons/16x16/wamt.png usr/share/icons/hicolor/16x16/apps/
+assets/icons/24x24/wamt.png usr/share/icons/hicolor/24x24/apps/
+assets/icons/32x32/wamt.png usr/share/icons/hicolor/32x32/apps/
+assets/icons/48x48/wamt.png usr/share/icons/hicolor/48x48/apps/
+assets/icons/64x64/wamt.png usr/share/icons/hicolor/64x64/apps/
+assets/icons/128x128/wamt.png usr/share/icons/hicolor/128x128/apps/
+assets/icons/256x256/wamt.png usr/share/icons/hicolor/256x256/apps/
+assets/icons/512x512/wamt.png usr/share/icons/hicolor/512x512/apps/
